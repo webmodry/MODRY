@@ -3,7 +3,7 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=0.7">
     <title>MODRY</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -583,480 +583,439 @@ function toggleSocial() {
             </div>
         </section> -->
 
-            <section class="bg-gray-50 p-8 rounded-lg" id="row-product-section">
-                <div class="flex items-center justify-between mb-8">
-                    <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Colección Premium</h3>
-                    <span class="text-sm text-gray-500 font-mono">STYLE: DETAILED ROW</span>
+            <section class="bg-gray-50 p-4 md:p-8 rounded-lg" id="row-product-section">
+    <div class="flex flex-col md:flex-row md:items-center justify-between mb-6 md:mb-8 gap-2">
+        <h3 class="text-xl md:text-2xl font-bold uppercase tracking-wide text-blue-900">Colección Premium</h3>
+        <span class="text-xs md:text-sm text-gray-500 font-mono">STYLE: DETAILED ROW</span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Conjunto_RojoM.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
                 </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Conjunto RojoM', 250000, 'productos/Conjunto_RojoM.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Canguro_Supr.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Conjunto RojoM', 250000, 'productos/Canguro_Supr.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_AzulMarina.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Azul', 250000, 'productos/Chaqueta_AzulMarina.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_Gris_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris Negro', 250000, 'productos/Chaqueta_Gris_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_Gris_Negro2.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris Negro', 250000, 'productos/Chaqueta_Gris_Negro2.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_GrisOscuro.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Azul', 250000, 'productos/Chaqueta_GrisOscuro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_GrisSemiOscuro_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_GrisSemiOscuro_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_GrisTotal.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris', 250000, 'productos/Chaqueta_GrisTotal.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_Morada_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_Morada_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Chaqueta_Negra.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Negra', 250000, 'productos/Chaqueta_Negra.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Combo_CamisaCafe_GorraNegra.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Combo_CamisaCafe_GorraNegra.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-8 bg-white p-4 md:p-6 mb-6 shadow-sm rounded-md items-center">
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md w-3/4 mx-auto md:w-full">
+            <img src="productos/Combo_CamisaNegra_GorraNegraIA.jpg" alt="Jacket" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4 text-center md:text-left">
+            <h4 class="text-xl md:text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-4 md:gap-6 justify-center md:justify-start">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes"></div>
+                </div>
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors"></div>
+                </div>
+            </div>
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-center md:items-end border-t md:border-t-0 md:border-l border-gray-100 pt-6 md:pt-0 pl-0 md:pl-6 mt-4 md:mt-0 w-full">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Combo_CamisaNegra_GorraNegraIA.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+
+
 
                 <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                    <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                        <img src="productos/Conjunto_RojoM.jpg" alt="Jacket" class="w-full h-full object-cover">
-                    </div>
-                    <div class="md:col-span-6 space-y-4">
-                        <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                        <p class="text-gray-600 text-sm leading-relaxed">
-                            Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                        </p>
-                        <div class="flex flex-wrap gap-6">
-                            <div class="row-selector-group">
-                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                                <div class="flex gap-2" id="row-sizes">
-                            </div>
-                            </div>
-                            <div class="row-selector-group">
-                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                                <div class="flex gap-2" id="row-colors">
-                                </div>
-                            </div>
-                        </div>
-                        <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                    </div>
-                    <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                        <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                        <button onclick="openProductModal('Conjunto RojoM', 250000, 'productos/Conjunto_RojoM.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                            Añadir al Carrito
-                        </button>
-                        <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </button>
+        <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+            <img src="productos/Chaqueta_GrisSemiOscuro_Negro.jpg" alt="Chaqueta Bomber Vintage" class="w-full h-full object-cover">
+        </div>
+        <div class="md:col-span-6 space-y-4">
+            <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+            <p class="text-gray-600 text-sm leading-relaxed">
+                Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+            </p>
+            <div class="flex flex-wrap gap-6">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                    <div class="flex gap-2" id="row-sizes">
+                        <button class="w-8 h-8 rounded border border-gray-300 flex items-center justify-center text-xs font-medium hover:border-blue-900 hover:text-blue-900 transition">S</button>
+                        <button class="w-8 h-8 rounded border border-gray-300 flex items-center justify-center text-xs font-medium hover:border-blue-900 hover:text-blue-900 transition">M</button>
+                        <button class="w-8 h-8 rounded border border-gray-300 flex items-center justify-center text-xs font-medium hover:border-blue-900 hover:text-blue-900 transition">L</button>
+                        <button class="w-8 h-8 rounded border border-gray-300 flex items-center justify-center text-xs font-medium hover:border-blue-900 hover:text-blue-900 transition">XL</button>
                     </div>
                 </div>
-
-
-            
-        
-
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                    <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                        <img src="productos/Canguro_Supr.jpg" alt="Jacket" class="w-full h-full object-cover">
+                <div class="row-selector-group">
+                    <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                    <div class="flex gap-2" id="row-colors">
+                        <button class="w-6 h-6 rounded-full bg-gray-600 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-600" title="Gris Oscuro"></button>
+                        <button class="w-6 h-6 rounded-full bg-black border border-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-black" title="Negro"></button>
+                        <button class="w-6 h-6 rounded-full bg-orange-500 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-orange-500" title="Naranja"></button>
                     </div>
-                    <div class="md:col-span-6 space-y-4">
-                        <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                        <p class="text-gray-600 text-sm leading-relaxed">
-                            Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                        </p>
-                        <div class="flex flex-wrap gap-6">
-                            <div class="row-selector-group">
-                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                                <div class="flex gap-2" id="row-sizes">
-                            </div>
-                            </div>
-                            <div class="row-selector-group">
-                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                                <div class="flex gap-2" id="row-colors">
-                                </div>
-                            </div>
-                        </div>
-                        <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                    </div>
-                    <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                        <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                        <button onclick="openProductModal('Conjunto RojoM', 250000, 'productos/Canguro_Supr.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                            Añadir al Carrito
-                        </button>
-                        <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                        </button>
-                    </div>
-                </div>
-
-            
-
-           
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_AzulMarina.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Azul', 250000, 'productos/Chaqueta_AzulMarina.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
                 </div>
             </div>
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_Gris_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Negro', 250000, 'productos/Chaqueta_Gris_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_Gris_Negro2.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Negro', 250000, 'productos/Chaqueta_Gris_Negro2.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_GrisOscuro.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Azul', 250000, 'productos/Chaqueta_GrisOscuro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-
-            
-            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_GrisSemiOscuro_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_GrisSemiOscuro_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_GrisTotal.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris', 250000, 'productos/Chaqueta_GrisTotal.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-
-
-             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_Morada_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_Morada_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-
-
-             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_Negra.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Negra', 250000, 'productos/Chaqueta_Negra.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-
-
-             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Combo_CamisaCafe_GorraNegra.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Combo_CamisaCafe_GorraNegra.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-
-
-             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Combo_CamisaNegra_GorraNegraIA.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Combo_CamisaNegra_GorraNegraIA.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
-
-             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
-                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
-                    <img src="productos/Chaqueta_GrisSemiOscuro_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
-                </div>
-                <div class="md:col-span-6 space-y-4">
-                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
-                    <p class="text-gray-600 text-sm leading-relaxed">
-                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
-                    </p>
-                    <div class="flex flex-wrap gap-6">
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
-                            <div class="flex gap-2" id="row-sizes">
-                           </div>
-                        </div>
-                        <div class="row-selector-group">
-                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
-                            <div class="flex gap-2" id="row-colors">
-                            </div>
-                        </div>
-                    </div>
-                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
-                </div>
-                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
-                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
-                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_GrisSemiOscuro_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
-                        Añadir al Carrito
-                    </button>
-                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
-                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
-                    </button>
-                </div>
-            </div>
-
-
+            <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+        </div>
+        <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+            <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+            <button onclick="openProductModal('Chaqueta Bomber Vintage', 250000, 'productos/Chaqueta_GrisSemiOscuro_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                Añadir al Carrito
+            </button>
+            <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber Vintage')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+            </button>
+        </div>
+    </div>
+</section>
 
 
 
