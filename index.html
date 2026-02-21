@@ -1,0 +1,1309 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MODRY</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Iconos Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+     <link rel="stylesheet" 
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        body { font-family: 'Roboto', sans-serif; background-color: #fdfdfd; }
+        h1, h2, h3, .brand-font { font-family: 'Oswald', sans-serif; }
+        .fade-in { animation: fadeIn 0.3s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        
+        /* Estilo para opción seleccionada (Ahora en Azul Oscuro) */
+        .selected-option {
+            background-color: #1e3a8a !important; /* Azul-900 */
+            color: white !important;
+            border-color: #1e3a8a !important;
+        }
+        .selected-color-ring {
+            ring-width: 2px;
+            ring-offset-width: 2px;
+            ring-color: #1e3a8a;
+            outline: 2px solid #1e3a8a;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+
+<!-- BOTÓN FLOTANTE REDES -->
+<div class="fixed bottom-6 right-6 z-50 flex flex-col items-end gap-3">
+
+    <!-- BOTONES OCULTOS -->
+    <div id="socialButtons" class="flex flex-col items-end gap-3 opacity-0 translate-y-4 pointer-events-none transition-all duration-300">
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/573203683989" target="_blank"
+           class="bg-green-500 hover:bg-green-600 text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg transition transform hover:scale-110">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+        </a>
+
+
+        <a href="https://wa.me/573176400865" target="_blank"
+           class="bg-green-200 hover:bg-green-600 text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg transition transform hover:scale-110">
+            <i class="fa-brands fa-whatsapp text-xl"></i>
+        </a>
+
+        <!-- Instagram -->
+        <a href="https://www.instagram.com/modry.co/" target="_blank"
+           class="bg-pink-500 hover:bg-pink-600 text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg transition transform hover:scale-110">
+            <i class="fa-brands fa-instagram text-xl"></i>
+        </a>
+
+        <!-- TikTok -->
+        <a href="https://www.tiktok.com/@modry.co" target="_blank"
+           class="bg-black hover:bg-gray-800 text-white w-12 h-12 flex items-center justify-center rounded-full shadow-lg transition transform hover:scale-110">
+            <i class="fa-brands fa-tiktok text-xl"></i>
+        </a>
+
+    </div>
+
+    <!-- BOTÓN PRINCIPAL -->
+    <button onclick="toggleSocial()"
+        class="bg-blue-900 hover:bg-blue-800 text-white w-14 h-14 flex items-center justify-center rounded-full shadow-xl transition transform hover:scale-110">
+        <i class="fa-solid fa-plus text-xl" id="mainIcon"></i>
+    </button>
+
+</div>
+
+<script>
+function toggleSocial() {
+    const menu = document.getElementById("socialButtons");
+    const icon = document.getElementById("mainIcon");
+
+    menu.classList.toggle("opacity-0");
+    menu.classList.toggle("translate-y-4");
+    menu.classList.toggle("pointer-events-none");
+
+    icon.classList.toggle("fa-plus");
+    icon.classList.toggle("fa-xmark");
+}
+</script>
+
+<body class="text-gray-900">
+
+    <!-- HEADER -->
+    <header class="sticky top-0 z-50 bg-white border-b border-gray-100 py-4 px-6 md:px-12 flex items-center justify-between shadow-sm">
+        <nav class="hidden md:flex gap-8 text-sm font-medium tracking-wide uppercase text-gray-600">
+            <a href="#" class="hover:text-blue-900 transition-colors">Inicio</a>
+            <a href="#catalogo" class="hover:text-blue-900 transition-colors">Catálogo</a>
+            <a href="#contacto" class="hover:text-blue-900 transition-colors">Contacto</a>
+        </nav>
+        <button class="md:hidden p-2"><i data-lucide="menu"></i></button>
+        <div class="absolute left-1/2 transform -translate-x-1/2">
+            <!-- LOGO AZUL OSCURO -->
+            <img src="logo.jpg" class="text-2xl font-bold tracking-tighter brand-font uppercase text-blue-900" style="width: 350px; height: 50px;" >
+        </div>
+        <div class="flex items-center gap-5">
+            <button onclick="toggleCart()" class="relative hover:text-blue-900 transition-transform hover:scale-110">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                <!-- Badge Azul -->
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-blue-900 text-white text-[10px] font-bold w-4 h-4 flex items-center justify-center rounded-full hidden">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- HERO SECTION (Fondo Azul Oscuro) -->
+    <section class="relative w-full h-[60vh] bg-blue-900 text-white flex items-center justify-center overflow-hidden">
+        <img src="productos/Gorra_AzulOscuroIA.jpg " alt="Hero Background" class="absolute inset-0 w-full h-full object-cover opacity-50 mix-blend-multiply">
+        <div class="relative z-10 text-center px-4">
+            <h2 class="text-5xl md:text-7xl font-bold uppercase mb-4 tracking-tighter">Bienvenidos a  MODRY</h2>
+            <a href="#catalogo" class="bg-white text-blue-900 px-8 py-3 font-bold uppercase tracking-wide hover:bg-gray-100 transition-colors inline-block mt-6">Mirar Más Productos</a>
+        </div>
+    </section>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- DISEÑO 1: TARJETA CLÁSICA -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Más Vendidos</h3>
+                <span class="text-sm text-gray-500 font-mono">STYLE: CLASSIC CARD</span>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Producto 1 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Abeja_Negro.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Botón flotante: hover azul -->
+                        <button onclick="openProductModal('Camiseta Atlético Style', 125000, 'productos/Gorra_Abeja_Negro.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej Gorra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$125.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Arcangel.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Urban Black', 95000, 'productos/Gorra_Arcangel.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej </h3>
+                        <p class="text-sm text-gray-500 font-medium">$95.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_AzulclaroOscuro.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Basic White', 80000, 'productos/Gorra_AzulclaroOscuro.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ej camisas</h3>
+                        <p class="text-sm text-gray-500 font-medium">$80.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_AzulIA.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Oversize', 110000, 'productos/Gorra_AzulIA.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ejemplo camisa negra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$110.000,00 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+         <!-- CONTENEDOR PRINCIPAL -->
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- DISEÑO 1: TARJETA CLÁSICA -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+           </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Producto 5 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_AzulOscuroIA.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Botón flotante: hover azul -->
+                        <button onclick="openProductModal('Camiseta Atlético Style', 125000, 'productos/Gorra_AzulOscuroIA.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej Gorra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$125.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 6 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Blanca.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Urban Black', 95000, 'productos/Gorra_Blanca.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej </h3>
+                        <p class="text-sm text-gray-500 font-medium">$95.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 7 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_CafeC.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Basic White', 80000, 'productos/Gorra_CafeC.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ej camisas</h3>
+                        <p class="text-sm text-gray-500 font-medium">$80.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 8 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_CerezoB.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Oversize', 110000, 'productos/Gorra_CerezoB.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ejemplo camisa negra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$110.000,00 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    
+    <main id="catalogo" class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- DISEÑO 1: TARJETA CLÁSICA -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Producto 9 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Delfin_Negro.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Botón flotante: hover azul -->
+                        <button onclick="openProductModal('Camiseta Atlético Style', 125000, 'productos/Gorra_Delfin_Negro.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej Gorra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$125.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 10 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Ia_CafeClaro.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Urban Black', 95000, 'productos/Gorra_Ia_CafeClaro.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej </h3>
+                        <p class="text-sm text-gray-500 font-medium">$95.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 11 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_llamasAzul.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Basic White', 80000, 'productos/Gorra_llamasAzul.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ej camisas</h3>
+                        <p class="text-sm text-gray-500 font-medium">$80.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 12 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_llamasRojas.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Oversize', 110000, 'productos/Gorra_llamasRojas.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ejemplo camisa negra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$110.000,00 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+  <main id="catalogo" class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- DISEÑO 1: TARJETA CLÁSICA -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+         </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Producto 13 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_NaranjaA.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Botón flotante: hover azul -->
+                        <button onclick="openProductModal('Camiseta Atlético Style', 125000, 'productos/Gorra_NaranjaA.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej Gorra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$125.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 14 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Negra.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Urban Black', 95000, 'productos/Gorra_Negra.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej </h3>
+                        <p class="text-sm text-gray-500 font-medium">$95.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 15 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Negra_IA.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Basic White', 80000, 'productos/Gorra_Negra_IA.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ej camisas</h3>
+                        <p class="text-sm text-gray-500 font-medium">$80.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 16 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Negra_Libertad.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Oversize', 110000, 'productos/Gorra_Negra_Libertad.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ejemplo camisa negra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$110.000,00 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+         <main id="catalogo" class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- DISEÑO 1: TARJETA CLÁSICA -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Producto 17 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Negra_toros.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Botón flotante: hover azul -->
+                        <button onclick="openProductModal('Camiseta Atlético Style', 125000, 'productos/Gorra_Negra_toros.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej Gorra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$125.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 18 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_negraN.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Urban Black', 95000, 'productos/Gorra_negraN.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej </h3>
+                        <p class="text-sm text-gray-500 font-medium">$95.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 19 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_negraSF.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Basic White', 80000, 'productos/Gorra_negraSF.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ej camisas</h3>
+                        <p class="text-sm text-gray-500 font-medium">$80.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 20 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_NewYork.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Oversize', 110000, 'productos/Gorra_NewYork.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ejemplo camisa negra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$110.000,00 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+
+         <main id="catalogo" class="max-w-7xl mx-auto px-4 py-16 space-y-24">
+
+        <!-- DISEÑO 1: TARJETA CLÁSICA -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-10">
+                <!-- Producto 21 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_P.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <!-- Botón flotante: hover azul -->
+                        <button onclick="openProductModal('Camiseta Atlético Style', 125000, 'productos/Gorra_P.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej Gorra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$125.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 22 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_VerdeA.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Urban Black', 95000, 'productos/Gorra_VerdeA.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">Ej </h3>
+                        <p class="text-sm text-gray-500 font-medium">$95.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 23 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_Dark.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Basic White', 80000, 'productos/Gorra_Dark.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ej camisas</h3>
+                        <p class="text-sm text-gray-500 font-medium">$80.000,00 COP</p>
+                    </div>
+                </div>
+
+                <!-- Producto 24 -->
+                <div class="group relative">
+                    <div class="aspect-[3/4] w-full overflow-hidden bg-gray-200 relative">
+                        <img src="productos/Gorra_blancaH.jpg" class="h-full w-full object-cover object-center group-hover:scale-105 transition-transform duration-500">
+                        <button onclick="openProductModal('Camiseta Oversize', 110000, 'productos/Gorra_blancaH.jpg')" class="absolute bottom-4 right-4 bg-white p-3 rounded-full shadow-lg hover:bg-blue-900 hover:text-white transition-colors">
+                            <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                        </button>
+                    </div>
+                    <div class="mt-4">
+                        <h3 class="text-lg font-bold uppercase text-gray-900">ejemplo camisa negra</h3>
+                        <p class="text-sm text-gray-500 font-medium">$110.000,00 COP</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- DISEÑO 2: DETALLADO HORIZONTAL -->
+
+       
+     <!-- <section class="bg-gray-50 p-8 rounded-lg" id="row-product-section">
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Colección Premium</h3>
+                <span class="text-sm text-gray-500 font-mono">STYLE: DETAILED ROW</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                                <button onclick="selectRowOption('size', 'S', this)" class="w-8 h-8 border border-gray-300 rounded hover:border-blue-900 text-xs font-medium transition">S</button>
+                                <button onclick="selectRowOption('size', 'M', this)" class="w-8 h-8 border border-gray-300 rounded hover:border-blue-900 text-xs font-medium transition">M</button>
+                                <button onclick="selectRowOption('size', 'L', this)" class="w-8 h-8 border border-gray-300 rounded hover:border-blue-900 text-xs font-medium transition">L</button>
+                            </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                                <button onclick="selectRowOption('color', 'Verde Militar', this)" class="w-6 h-6 rounded-full bg-green-800 border-2 border-transparent hover:border-gray-300"></button>
+                         
+                                <button onclick="selectRowOption('color', 'Negro', this)" class="w-6 h-6 rounded-full bg-black border-2 border-transparent hover:border-gray-300"></button>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold">Selecciona talla y color</div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Bomber', 250000, 'https://images.unsplash.com/photo-1591047139829-d91aecb6caea?q=80&w=800&auto=format&fit=crop')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+        </section> -->
+
+            <section class="bg-gray-50 p-8 rounded-lg" id="row-product-section">
+                <div class="flex items-center justify-between mb-8">
+                    <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Colección Premium</h3>
+                    <span class="text-sm text-gray-500 font-mono">STYLE: DETAILED ROW</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                    <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                        <img src="productos/Conjunto_RojoM.jpg" alt="Jacket" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:col-span-6 space-y-4">
+                        <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                        </p>
+                        <div class="flex flex-wrap gap-6">
+                            <div class="row-selector-group">
+                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                                <div class="flex gap-2" id="row-sizes">
+                            </div>
+                            </div>
+                            <div class="row-selector-group">
+                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                                <div class="flex gap-2" id="row-colors">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                        <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                        <button onclick="openProductModal('Conjunto RojoM', 250000, 'productos/Conjunto_RojoM.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                            Añadir al Carrito
+                        </button>
+                        <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+
+            
+        
+
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                    <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                        <img src="productos/Canguro_Supr.jpg" alt="Jacket" class="w-full h-full object-cover">
+                    </div>
+                    <div class="md:col-span-6 space-y-4">
+                        <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                        <p class="text-gray-600 text-sm leading-relaxed">
+                            Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                        </p>
+                        <div class="flex flex-wrap gap-6">
+                            <div class="row-selector-group">
+                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                                <div class="flex gap-2" id="row-sizes">
+                            </div>
+                            </div>
+                            <div class="row-selector-group">
+                                <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                                <div class="flex gap-2" id="row-colors">
+                                </div>
+                            </div>
+                        </div>
+                        <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                        <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                        <button onclick="openProductModal('Conjunto RojoM', 250000, 'productos/Canguro_Supr.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                            Añadir al Carrito
+                        </button>
+                        <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                            <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                        </button>
+                    </div>
+                </div>
+
+            
+
+           
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_AzulMarina.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Azul', 250000, 'productos/Chaqueta_AzulMarina.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_Gris_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Negro', 250000, 'productos/Chaqueta_Gris_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_Gris_Negro2.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Negro', 250000, 'productos/Chaqueta_Gris_Negro2.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_GrisOscuro.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Azul', 250000, 'productos/Chaqueta_GrisOscuro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+            
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_GrisSemiOscuro_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_GrisSemiOscuro_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_GrisTotal.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris', 250000, 'productos/Chaqueta_GrisTotal.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+
+             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_Morada_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_Morada_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+
+             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_Negra.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Negra', 250000, 'productos/Chaqueta_Negra.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+
+             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Combo_CamisaCafe_GorraNegra.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Combo_CamisaCafe_GorraNegra.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+
+             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Combo_CamisaNegra_GorraNegraIA.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Combo_CamisaNegra_GorraNegraIA.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+             <div class="grid grid-cols-1 md:grid-cols-12 gap-8 bg-white p-6 mb-6 shadow-sm rounded-md items-center">
+                <div class="md:col-span-3 aspect-square bg-gray-100 overflow-hidden rounded-md">
+                    <img src="productos/Chaqueta_GrisSemiOscuro_Negro.jpg" alt="Jacket" class="w-full h-full object-cover">
+                </div>
+                <div class="md:col-span-6 space-y-4">
+                    <h4 class="text-2xl font-bold uppercase text-blue-900">Chaqueta Bomber Vintage</h4>
+                    <p class="text-gray-600 text-sm leading-relaxed">
+                        Chaqueta bomber clásica con forro interior naranja. Ideal para climas fríos y estilos urbanos.
+                    </p>
+                    <div class="flex flex-wrap gap-6">
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Talla</span>
+                            <div class="flex gap-2" id="row-sizes">
+                           </div>
+                        </div>
+                        <div class="row-selector-group">
+                            <span class="text-xs font-bold uppercase text-gray-500 block mb-2">Color</span>
+                            <div class="flex gap-2" id="row-colors">
+                            </div>
+                        </div>
+                    </div>
+                    <div id="row-error" class="text-red-500 text-xs hidden font-bold"></div>
+                </div>
+                <div class="md:col-span-3 flex flex-col gap-3 justify-center items-end border-l border-gray-100 pl-6">
+                    <span class="text-2xl font-bold mb-2 text-blue-900">$250.000 COP</span>
+                    <button onclick="openProductModal('Chaqueta Gris Oscuro', 250000, 'productos/Chaqueta_GrisSemiOscuro_Negro.jpg')" class="w-full bg-blue-900 text-white py-3 font-medium uppercase text-sm hover:bg-blue-800 transition">
+                        Añadir al Carrito
+                    </button>
+                    <button onclick="redirectToSocial('whatsapp', 'Chaqueta Bomber')" class="w-full border border-green-500 text-green-600 py-3 font-medium uppercase text-sm hover:bg-green-50 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                    </button>
+                </div>
+            </div>
+
+
+
+
+
+        <!-- DISEÑO 3: TARJETA SOCIAL -->
+        <section>
+            <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Drops Exclusivos</h3>
+                <span class="text-sm text-gray-500 font-mono">STYLE: SOCIAL REDIRECT</span>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Drop 1 -->
+                <div class="relative group h-96 overflow-hidden rounded-xl cursor-pointer" onclick="redirectToSocial('instagram', 'Drop Neon')">
+                    <img src="productos/Conjunto_RojoM.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:brightness-75">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <i data-lucide="instagram" class="text-white w-12 h-12 mb-3"></i>
+                        <span class="text-white font-bold text-xl uppercase tracking-widest">Ver en Instagram</span>
+                    </div>
+                </div>
+
+                <!-- Drop 2 -->
+                <div class="relative group h-96 overflow-hidden rounded-xl cursor-pointer" onclick="redirectToSocial('tiktok', 'Pantalones Cargo')">
+                    <img src="productos/Gorra_Arcangel.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:brightness-75">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <i data-lucide="video" class="text-white w-12 h-12 mb-3"></i>
+                        <span class="text-white font-bold text-xl uppercase tracking-widest">Ver en TikTok</span>
+                    </div>
+                </div>
+                
+                <!-- Drop 3 -->
+                <div class="relative group h-96 overflow-hidden rounded-xl cursor-pointer" onclick="redirectToSocial('whatsapp', 'Hoodie Custom')">
+                    <img src="productos/Chaqueta_Gris_Negro.jpg" class="w-full h-full object-cover transition duration-700 group-hover:scale-110 group-hover:brightness-75">
+                    <div class="absolute inset-0 flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition duration-300">
+                        <i data-lucide="message-circle" class="text-white w-12 h-12 mb-3"></i>
+                        <span class="text-white font-bold text-xl uppercase tracking-widest">WhatsApp</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- DISEÑO 4: SELECCIÓN RÁPIDA -->
+        <section class="border-t border-gray-200 pt-16">
+             <div class="flex items-center justify-between mb-8">
+                <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Accesorios</h3>
+                <span class="text-sm text-gray-500 font-mono">STYLE: QUICK SELECT</span>
+            </div>
+            
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                 <!-- Accesorio Item -->
+                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
+                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
+                         <img src="productos/short_NegroLineasBLancas.jpg" class="h-full object-contain mix-blend-multiply">
+                     </div>
+                     <h4 class="font-bold text-sm uppercase text-blue-900">ejemplo</h4>
+                     <div class="flex justify-between items-center mt-2">
+                         <span class="font-mono text-sm">$45.000</span>
+                         <button onclick="openProductModal('short', 45000, 'productos/short_NegroLineasBLancas.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
+                     </div>
+                 </div>
+                 
+                 <!-- Accesorio Item 2 -->
+                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
+                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
+                         <img src="productos/shorts desbanesido.jpg" class="h-full object-contain mix-blend-multiply">
+                     </div>
+                     <h4 class="font-bold text-sm uppercase text-blue-900"> ejemplo Billetera Cuero</h4>
+                     <div class="flex justify-between items-center mt-2">
+                         <span class="font-mono text-sm">$60.000</span>
+                         <button onclick="openProductModal('short', 60000, 'productos/shorts desbanesido.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
+                     </div>
+                 </div>
+
+                  <!-- Accesorio Item 3-->
+                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
+                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
+                         <img src="productos/shorts_blue.jpg" class="h-full object-contain mix-blend-multiply">
+                     </div>
+                     <h4 class="font-bold text-sm uppercase text-blue-900"> ejemplo Billetera Cuero</h4>
+                     <div class="flex justify-between items-center mt-2">
+                         <span class="font-mono text-sm">$60.000</span>
+                         <button onclick="openProductModal('short', 60000, 'productos/shorts_blue.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
+                     </div>
+                 </div>
+                 
+                      <!-- Accesorio Item 4-->
+                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
+                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
+                         <img src="productos/shorts_negro.jpg" class="h-full object-contain mix-blend-multiply">
+                     </div>
+                     <h4 class="font-bold text-sm uppercase text-blue-900"> ejemplo Billetera Cuero</h4>
+                     <div class="flex justify-between items-center mt-2">
+                         <span class="font-mono text-sm">$60.000</span>
+                         <button onclick="openProductModal('short', 60000, 'productos/shorts_negro.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+    </main>
+
+
+
+
+
+
+
+    <!-- FOOTER (Fondo Azul Oscuro) -->
+   
+
+    <!-- CART SIDEBAR -->
+    <div id="cart-sidebar" class="fixed inset-0 z-[60] hidden">
+        <div class="absolute inset-0 bg-blue-900/50 backdrop-blur-sm" onclick="toggleCart()"></div>
+        <div class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl transform transition-transform duration-300 translate-x-full" id="cart-content">
+            <div class="p-6 h-full flex flex-col">
+                <div class="flex justify-between items-center mb-6">
+                    <h2 class="text-2xl font-bold uppercase brand-font text-blue-900">Tu Carrito</h2>
+                    <button onclick="toggleCart()" class="text-blue-900 hover:text-blue-700"><i data-lucide="x"></i></button>
+                </div>
+                
+                <!-- Lista de items -->
+                <div id="cart-items" class="flex-1 overflow-y-auto space-y-4">
+                    <!-- ITEMS DINÁMICOS AQUÍ -->
+                </div>
+
+                <!-- Footer del Carrito -->
+                <div class="border-t border-gray-100 pt-6 mt-6">
+                    <div class="flex justify-between mb-4 text-xl font-bold text-blue-900">
+                        <span>Total:</span>
+                        <span id="cart-total">$0 COP</span>
+                    </div>
+                    <button onclick="checkoutWhatsApp()" class="w-full mt-3 bg-green-500 text-white py-4 font-bold uppercase tracking-widest hover:bg-green-600 transition flex items-center justify-center gap-2">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i> Pedir por MODRY WhatsApp
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PRODUCT MODAL -->
+    <div id="product-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center px-4">
+        <div class="absolute inset-0 bg-blue-900/60 backdrop-blur-sm" onclick="closeProductModal()"></div>
+        <div class="bg-white w-full max-w-2xl rounded-lg shadow-2xl relative overflow-hidden flex flex-col md:flex-row animate-fade-in">
+            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 bg-white text-blue-900 rounded-full p-1 shadow"><i data-lucide="x"></i></button>
+            
+            <div class="w-full md:w-1/2 bg-gray-100 relative">
+                <img id="modal-img" src="" class="w-full h-full object-cover">
+            </div>
+            
+            <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
+                <h3 id="modal-title" class="text-2xl font-bold uppercase mb-2 text-blue-900">Producto</h3>
+                <p id="modal-price" class="text-xl text-gray-600 mb-6 font-mono">$0.00</p>
+                
+                <div class="space-y-4 mb-8">
+                    <!-- Selector Color Modal -->
+                    <div>
+                        <span class="text-xs font-bold uppercase text-gray-500">Color</span>
+                        <div class="flex gap-2 mt-2" id="modal-colors">
+                            <button onclick="selectModalOption('color', 'Negro', this)" class="w-8 h-8 rounded-full bg-black border-2 border-white shadow-sm ring-1 ring-gray-200 hover:ring-blue-900"></button>
+                            <button onclick="selectModalOption('color', 'Blanco', this)" class="w-8 h-8 rounded-full bg-white border-2 border-gray-200 shadow-sm hover:ring-2 hover:ring-blue-900"></button>
+                            <button onclick="selectModalOption('color', 'Verde', this)" class="w-8 h-8 rounded-full bg-green-800 border-2 border-white shadow-sm ring-1 ring-gray-200 hover:ring-blue-900"></button>
+                        </div>
+                    </div>
+                    <!-- Selector Talla Modal -->
+                    <div>
+                        <span class="text-xs font-bold uppercase text-gray-500">Talla</span>
+                        <div class="flex gap-2 mt-2" id="modal-sizes">
+                            <button onclick="selectModalOption('size', 'S', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">S</button>
+                            <button onclick="selectModalOption('size', 'M', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">M</button>
+                            <button onclick="selectModalOption('size', 'L', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">L</button>
+                            <button onclick="selectModalOption('size', 'XL', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">XL</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="modal-error" class="text-red-500 text-sm mb-3 hidden font-bold">Por favor selecciona Color y Talla</div>
+
+                <button onclick="addToCartFromModal()" class="w-full bg-blue-900 text-white py-4 font-bold uppercase text-sm hover:bg-blue-800 tracking-widest">
+                    Añadir al Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <footer id="contacto" class="bg-blue-900 text-white w-full py-12">
+    
+    <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-10">
+        
+        <!-- Marca -->
+        <div>
+            <h4 class="text-2xl font-bold mb-4 tracking-wide">MODRY</h4>
+            <p class="text-blue-200 text-sm mb-4">
+                Ropa urbana para mentes libres.
+            </p>
+        </div>
+
+        <!-- Navegación -->
+        <div>
+            <h5 class="uppercase text-sm font-semibold mb-4 tracking-widest text-blue-200">
+                Navegación
+            </h5>
+            <ul class="space-y-2 text-sm text-blue-100">
+                <li><a href="#" class="hover:text-white transition">Inicio</a></li>
+                <li><a href="#" class="hover:text-white transition">Catálogo</a></li>
+                <li><a href="#" class="hover:text-white transition">Contacto</a></li>
+            </ul>
+        </div>
+
+        <!-- Redes -->
+        <div>
+            <h5 class="uppercase text-sm font-semibold mb-4 tracking-widest text-blue-200">
+                Social
+            </h5>
+
+            <div class="flex gap-6 text-2xl text-blue-200">
+                
+                <a href="#" target="_blank" aria-label="Instagram"
+                   class="hover:text-white transition duration-300 transform hover:scale-110">
+                    <i class="fab fa-instagram"></i>
+                </a>
+
+                <a href="#" target="_blank" aria-label="WhatsApp"
+                   class="hover:text-white transition duration-300 transform hover:scale-110">
+                    <i class="fab fa-whatsapp"></i>
+                </a>
+
+                <a href="#" target="_blank" aria-label="TikTok"
+                   class="hover:text-white transition duration-300 transform hover:scale-110">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Línea inferior -->
+    <div class="border-t border-blue-800 mt-10 pt-6 text-center text-sm text-blue-300">
+        © <span id="year"></span> MODRY. Todos los derechos reservados.
+    </div>
+
+</footer>
+
+<script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<script src="js/main.js"></script>
+</body>
+</html>
