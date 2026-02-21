@@ -1057,62 +1057,66 @@ function toggleSocial() {
         </section>
         
         <!-- DISEÑO 4: SELECCIÓN RÁPIDA -->
-        <section class="border-t border-gray-200 pt-16">
-             <div class="flex items-center justify-between mb-8">
-                <h3 class="text-2xl font-bold uppercase tracking-wide text-blue-900">Accesorios</h3>
-                <span class="text-sm text-gray-500 font-mono">STYLE: QUICK SELECT</span>
-            </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                 <!-- Accesorio Item -->
-                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
-                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
-                         <img src="productos/short_NegroLineasBLancas.jpg" class="h-full object-contain mix-blend-multiply">
-                     </div>
-                     <h4 class="font-bold text-sm uppercase text-blue-900">ejemplo</h4>
-                     <div class="flex justify-between items-center mt-2">
-                         <span class="font-mono text-sm">$45.000</span>
-                         <button onclick="openProductModal('short', 45000, 'productos/short_NegroLineasBLancas.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
-                     </div>
-                 </div>
-                 
-                 <!-- Accesorio Item 2 -->
-                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
-                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
-                         <img src="productos/shorts desbanesido.jpg" class="h-full object-contain mix-blend-multiply">
-                     </div>
-                     <h4 class="font-bold text-sm uppercase text-blue-900"> ejemplo Billetera Cuero</h4>
-                     <div class="flex justify-between items-center mt-2">
-                         <span class="font-mono text-sm">$60.000</span>
-                         <button onclick="openProductModal('short', 60000, 'productos/shorts desbanesido.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
-                     </div>
-                 </div>
+       <section class="border-t border-gray-200 pt-12 md:pt-16">
+    <div class="flex items-center justify-between mb-6 md:mb-8">
+        <h3 class="text-xl md:text-2xl font-bold uppercase tracking-wide text-blue-900">Accesorios</h3>
+        <span class="text-xs text-gray-500 font-mono hidden sm:inline-block">STYLE: QUICK SELECT</span>
+    </div>
 
-                  <!-- Accesorio Item 3-->
-                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
-                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
-                         <img src="productos/shorts_blue.jpg" class="h-full object-contain mix-blend-multiply">
-                     </div>
-                     <h4 class="font-bold text-sm uppercase text-blue-900"> ejemplo Billetera Cuero</h4>
-                     <div class="flex justify-between items-center mt-2">
-                         <span class="font-mono text-sm">$60.000</span>
-                         <button onclick="openProductModal('short', 60000, 'productos/shorts_blue.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
-                     </div>
-                 </div>
-                 
-                      <!-- Accesorio Item 4-->
-                 <div class="bg-white border border-gray-100 rounded-lg p-4 hover:shadow-md transition">
-                     <div class="h-40 bg-gray-100 rounded mb-4 overflow-hidden flex items-center justify-center">
-                         <img src="productos/shorts_negro.jpg" class="h-full object-contain mix-blend-multiply">
-                     </div>
-                     <h4 class="font-bold text-sm uppercase text-blue-900"> ejemplo Billetera Cuero</h4>
-                     <div class="flex justify-between items-center mt-2">
-                         <span class="font-mono text-sm">$60.000</span>
-                         <button onclick="openProductModal('short', 60000, 'productos/shorts_negro.jpg')" class="text-xs bg-blue-900 text-white px-2 py-1 rounded uppercase hover:bg-blue-800">Añadir al Carrito</button>
-                     </div>
-                 </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <div class="bg-white border border-gray-100 rounded-lg p-3 md:p-4 hover:shadow-lg transition flex flex-col h-full">
+            <div class="h-36 md:h-40 bg-gray-50 rounded mb-3 md:mb-4 overflow-hidden flex items-center justify-center p-2">
+                <img src="productos/short_NegroLineasBLancas.jpg" alt="Short Negro Líneas Blancas" class="h-full w-full object-contain mix-blend-multiply transition-transform hover:scale-105">
             </div>
-        </section>
+            <h4 class="font-bold text-xs md:text-sm uppercase text-blue-900 line-clamp-2 mb-1">Short Negro Líneas Blancas</h4>
+            <div class="mt-auto flex flex-col gap-2 pt-2">
+                <span class="font-mono text-sm font-bold text-gray-700">$45.000</span>
+                <button onclick="openProductModal('Short Negro Líneas Blancas', 45000, 'productos/short_NegroLineasBLancas.jpg')" class="w-full text-xs bg-blue-900 text-white px-2 py-2.5 rounded uppercase font-semibold hover:bg-blue-800 transition text-center tracking-wider">
+                    Añadir al Carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-lg p-3 md:p-4 hover:shadow-lg transition flex flex-col h-full">
+            <div class="h-36 md:h-40 bg-gray-50 rounded mb-3 md:mb-4 overflow-hidden flex items-center justify-center p-2">
+                <img src="productos/shorts desbanesido.jpg" alt="Short Desvanecido" class="h-full w-full object-contain mix-blend-multiply transition-transform hover:scale-105">
+            </div>
+            <h4 class="font-bold text-xs md:text-sm uppercase text-blue-900 line-clamp-2 mb-1">Short Desvanecido</h4>
+            <div class="mt-auto flex flex-col gap-2 pt-2">
+                <span class="font-mono text-sm font-bold text-gray-700">$60.000</span>
+                <button onclick="openProductModal('Short Desvanecido', 60000, 'productos/shorts desbanesido.jpg')" class="w-full text-xs bg-blue-900 text-white px-2 py-2.5 rounded uppercase font-semibold hover:bg-blue-800 transition text-center tracking-wider">
+                    Añadir al Carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-lg p-3 md:p-4 hover:shadow-lg transition flex flex-col h-full">
+            <div class="h-36 md:h-40 bg-gray-50 rounded mb-3 md:mb-4 overflow-hidden flex items-center justify-center p-2">
+                <img src="productos/shorts_blue.jpg" alt="Short Azul" class="h-full w-full object-contain mix-blend-multiply transition-transform hover:scale-105">
+            </div>
+            <h4 class="font-bold text-xs md:text-sm uppercase text-blue-900 line-clamp-2 mb-1">Short Azul</h4>
+            <div class="mt-auto flex flex-col gap-2 pt-2">
+                <span class="font-mono text-sm font-bold text-gray-700">$60.000</span>
+                <button onclick="openProductModal('Short Azul', 60000, 'productos/shorts_blue.jpg')" class="w-full text-xs bg-blue-900 text-white px-2 py-2.5 rounded uppercase font-semibold hover:bg-blue-800 transition text-center tracking-wider">
+                    Añadir al Carrito
+                </button>
+            </div>
+        </div>
+
+        <div class="bg-white border border-gray-100 rounded-lg p-3 md:p-4 hover:shadow-lg transition flex flex-col h-full">
+            <div class="h-36 md:h-40 bg-gray-50 rounded mb-3 md:mb-4 overflow-hidden flex items-center justify-center p-2">
+                <img src="productos/shorts_negro.jpg" alt="Short Negro" class="h-full w-full object-contain mix-blend-multiply transition-transform hover:scale-105">
+            </div>
+            <h4 class="font-bold text-xs md:text-sm uppercase text-blue-900 line-clamp-2 mb-1">Short Negro</h4>
+            <div class="mt-auto flex flex-col gap-2 pt-2">
+                <span class="font-mono text-sm font-bold text-gray-700">$60.000</span>
+                <button onclick="openProductModal('Short Negro', 60000, 'productos/shorts_negro.jpg')" class="w-full text-xs bg-blue-900 text-white px-2 py-2.5 rounded uppercase font-semibold hover:bg-blue-800 transition text-center tracking-wider">
+                    Añadir al Carrito
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
 
     </main>
 
@@ -1155,47 +1159,51 @@ function toggleSocial() {
     </div>
 
     <!-- PRODUCT MODAL -->
-    <div id="product-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center px-4">
-        <div class="absolute inset-0 bg-blue-900/60 backdrop-blur-sm" onclick="closeProductModal()"></div>
-        <div class="bg-white w-full max-w-2xl rounded-lg shadow-2xl relative overflow-hidden flex flex-col md:flex-row animate-fade-in">
-            <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 bg-white text-blue-900 rounded-full p-1 shadow"><i data-lucide="x"></i></button>
+   <div id="product-modal" class="fixed inset-0 z-[70] hidden flex items-center justify-center px-4 py-6">
+    <div class="absolute inset-0 bg-blue-900/60 backdrop-blur-sm" onclick="closeProductModal()"></div>
+    
+    <div class="bg-white w-full max-w-2xl rounded-lg shadow-2xl relative flex flex-col md:flex-row animate-fade-in max-h-[95vh] overflow-y-auto md:overflow-hidden">
+        
+        <button onclick="closeProductModal()" class="absolute top-4 right-4 z-10 bg-white text-blue-900 rounded-full p-1 shadow hover:bg-gray-100 transition">
+            <i data-lucide="x"></i>
+        </button>
+        
+        <div class="w-full md:w-1/2 bg-gray-100 relative h-64 md:h-auto shrink-0">
+            <img id="modal-img" src="" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="w-full md:w-1/2 p-5 md:p-8 flex flex-col justify-center">
+            <h3 id="modal-title" class="text-xl md:text-2xl font-bold uppercase mb-2 text-blue-900">Producto</h3>
+            <p id="modal-price" class="text-lg md:text-xl text-gray-600 mb-4 md:mb-6 font-mono">$0.00</p>
             
-            <div class="w-full md:w-1/2 bg-gray-100 relative">
-                <img id="modal-img" src="" class="w-full h-full object-cover">
-            </div>
-            
-            <div class="w-full md:w-1/2 p-8 flex flex-col justify-center">
-                <h3 id="modal-title" class="text-2xl font-bold uppercase mb-2 text-blue-900">Producto</h3>
-                <p id="modal-price" class="text-xl text-gray-600 mb-6 font-mono">$0.00</p>
-                
-                <div class="space-y-4 mb-8">
-                    <!-- Selector Color Modal -->
-                    <div>
-                        <span class="text-xs font-bold uppercase text-gray-500">Color</span>
-                        <div class="flex gap-2 mt-2" id="modal-colors">
-                            <button onclick="selectModalOption('color', 'Negro', this)" class="w-8 h-8 rounded-full bg-black border-2 border-white shadow-sm ring-1 ring-gray-200 hover:ring-blue-900"></button>
-                            <button onclick="selectModalOption('color', 'Blanco', this)" class="w-8 h-8 rounded-full bg-white border-2 border-gray-200 shadow-sm hover:ring-2 hover:ring-blue-900"></button>
-                            <button onclick="selectModalOption('color', 'Verde', this)" class="w-8 h-8 rounded-full bg-green-800 border-2 border-white shadow-sm ring-1 ring-gray-200 hover:ring-blue-900"></button>
-                        </div>
-                    </div>
-                    <!-- Selector Talla Modal -->
-                    <div>
-                        <span class="text-xs font-bold uppercase text-gray-500">Talla</span>
-                        <div class="flex gap-2 mt-2" id="modal-sizes">
-                            <button onclick="selectModalOption('size', 'S', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">S</button>
-                            <button onclick="selectModalOption('size', 'M', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">M</button>
-                            <button onclick="selectModalOption('size', 'L', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">L</button>
-                            <button onclick="selectModalOption('size', 'XL', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">XL</button>
-                        </div>
+            <div class="space-y-4 mb-6 md:mb-8">
+                <div>
+                    <span class="text-xs font-bold uppercase text-gray-500">Color</span>
+                    <div class="flex gap-2 mt-2" id="modal-colors">
+                        <button onclick="selectModalOption('color', 'Negro', this)" class="w-8 h-8 rounded-full bg-black border-2 border-white shadow-sm ring-1 ring-gray-200 hover:ring-blue-900"></button>
+                        <button onclick="selectModalOption('color', 'Blanco', this)" class="w-8 h-8 rounded-full bg-white border-2 border-gray-200 shadow-sm hover:ring-2 hover:ring-blue-900"></button>
+                        <button onclick="selectModalOption('color', 'Verde', this)" class="w-8 h-8 rounded-full bg-green-800 border-2 border-white shadow-sm ring-1 ring-gray-200 hover:ring-blue-900"></button>
                     </div>
                 </div>
-                
-                <div id="modal-error" class="text-red-500 text-sm mb-3 hidden font-bold">Por favor selecciona Color y Talla</div>
-
-                <button onclick="addToCartFromModal()" class="w-full bg-blue-900 text-white py-4 font-bold uppercase text-sm hover:bg-blue-800 tracking-widest">
-                    Añadir al Carrito
-                </button>
+                <div>
+                    <span class="text-xs font-bold uppercase text-gray-500">Talla</span>
+                    <div class="flex gap-2 mt-2" id="modal-sizes">
+                        <button onclick="selectModalOption('size', 'S', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">S</button>
+                        <button onclick="selectModalOption('size', 'M', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">M</button>
+                        <button onclick="selectModalOption('size', 'L', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">L</button>
+                        <button onclick="selectModalOption('size', 'XL', this)" class="h-10 w-10 border border-gray-300 flex items-center justify-center text-sm font-bold hover:border-blue-900 text-gray-600">XL</button>
+                    </div>
+                </div>
             </div>
+            
+            <div id="modal-error" class="text-red-500 text-sm mb-3 hidden font-bold">Por favor selecciona Color y Talla</div>
+
+            <button onclick="addToCartFromModal()" class="w-full bg-blue-900 text-white py-3 md:py-4 font-bold uppercase text-sm hover:bg-blue-800 tracking-widest mt-auto">
+                Añadir al Carrito
+            </button>
+        </div>
+    </div>
+</div>
         </div>
     </div>
 
@@ -1232,17 +1240,17 @@ function toggleSocial() {
 
             <div class="flex gap-6 text-2xl text-blue-200">
                 
-                <a href="#" target="_blank" aria-label="Instagram"
+                <a href="https://www.instagram.com/modry.co/" target="_blank" aria-label="Instagram"
                    class="hover:text-white transition duration-300 transform hover:scale-110">
                     <i class="fab fa-instagram"></i>
                 </a>
 
-                <a href="#" target="_blank" aria-label="WhatsApp"
+                <a href="https://wa.me/573176400865" target="_blank" aria-label="WhatsApp"
                    class="hover:text-white transition duration-300 transform hover:scale-110">
                     <i class="fab fa-whatsapp"></i>
                 </a>
 
-                <a href="#" target="_blank" aria-label="TikTok"
+                <a href="https://www.tiktok.com/@modry.co" target="_blank" aria-label="TikTok"
                    class="hover:text-white transition duration-300 transform hover:scale-110">
                     <i class="fab fa-tiktok"></i>
                 </a>
